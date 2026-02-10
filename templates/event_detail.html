@@ -1,0 +1,36 @@
+@app.route("/event/<int:id>")
+def event_detail(id):
+    conn = get_db()
+
+    event = conn.execute(
+        "SELECT * FROM events WHERE id=?",
+        (id,)
+    ).fetchone()
+
+    count = conn.execute(
+        "SELECT COUNT(*) FROM registrations WHERE event_id=?",
+        (id,)
+    ).fetchone()[0]
+
+    remaining = max(0, 100 - count)
+
+    registered = False
+
+    if "user_email" in session:
+        check = conn.execute(
+            "SELECT * FROM registrations WHERE event_id=? AND email=?",
+            (id, session["user_email"])
+        ).fetchone()
+
+        if check:
+            registered = True
+
+    conn.close()
+
+    return render_template(
+        "public_event_detail.html",
+        event=event,
+        count=count,
+        remaining=remaining,
+        registered=registered
+    )

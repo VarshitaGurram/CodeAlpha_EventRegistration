@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>👤 My Profile</h1>
+<div style="margin-bottom:20px;">
+    <a href="/dashboard" class="back-highlight">
+        ⬅ Back to Dashboard
+    </a>
+</div>
+
+
+
+<div class="card" style="display:flex; gap:40px; flex-wrap:wrap;">
+
+    <!-- PROFILE IMAGE -->
+    <div style="text-align:center; min-width:200px;">
+
+        {% if user.image %}
+            <img src="{{ url_for('static', filename='uploads/' + user.image) }}"
+                 style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+        {% else %}
+            <div style="
+                width:120px;
+                height:120px;
+                border-radius:50%;
+                background:#4e73df;
+                color:white;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-size:40px;
+                margin:auto;
+            ">
+                {{ user.name[0] | upper }}
+            </div>
+        {% endif %}
+
+        <p style="margin-top:15px; font-weight:500;">
+            {{ user.name }}
+        </p>
+    </div>
+
+    <!-- EDIT FORM -->
+    <div style="flex:1; min-width:250px;">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Update Name</label>
+            <input type="text" name="name" placeholder="New Name">
+
+            <label>Change Password</label>
+            <input type="password" name="password" placeholder="New Password">
+
+            <label>Upload Profile Image</label>
+            <input type="file" name="image">
+
+            <br><br>
+            <button type="submit">Update Profile</button>
+
+        </form>
+
+        <hr>
+
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Total Registrations:</strong> {{ total_regs }}</p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO SECTION -->
+{% extends "base.html" %}
+{% block content %}
+
+{% if is_new_user %}
+
+    <!-- NEW USER FRONT PAGE -->
+    <div class="card" style="text-align:center; padding:50px;">
+        <h1>🎉 Welcome to Event System!</h1>
+        <p style="margin-top:10px; opacity:0.8;">
+            You're all set! Start exploring events and register for your first one.
+        </p>
+
+        <br><br>
+
+        <a href="/events" class="back-highlight">
+            Explore Events 🚀
+        </a>
+    </div>
+
+{% else %}
+    <!-- DASHBOARD FRONT PAGE -->
+    <h1>Welcome Back! 👋</h1>
+    <p style="margin-top:10px; opacity:0.8;">
+        Here's a quick overview of your event registrations.
+    </p>
+
+{% endif %} 
+
+
+<!-- STATS SECTION -->
+<div style="display:flex; gap:25px; flex-wrap:wrap; margin-bottom:40px;">
+
+    <!-- TOTAL REGISTRATIONS CARD -->
+    <div class="card" style="flex:1; min-width:250px; text-align:center;">
+        <h1 style="font-size:48px; margin:0; color:#4e73df;">
+            {{ total_regs }}
+        </h1>
+        <p style="margin-top:10px; font-weight:500;">
+            Total Registrations
+        </p>
+    </div>
+
+    <!-- QUICK ACTION CARD -->
+    <div class="card" style="flex:1; min-width:250px; text-align:center;">
+        <h1 style="font-size:32px; margin:0;">🎟</h1>
+        <p style="margin-top:10px;">
+            Explore new events and grow your participation.
+        </p>
+        <br>
+        <a href="/events" class="nav-btn">
+            Browse Events
+        </a>
+    </div>
+
+</div>
+
+
+<!-- UPCOMING EVENTS SECTION -->
+<h2 style="margin-bottom:20px;">Your Upcoming Events</h2>
+
+{% if upcoming %}
+    {% for event in upcoming %}
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+
+            <div>
+                <h3 style="margin-bottom:5px;">
+                    {{ event.name }}
+                </h3>
+                <p style="opacity:0.8;">
+                    {{ event.date }} | {{ event.location }}
+                </p>
+            </div>
+
+            <div>
+                <a href="/event/{{ event.id }}" class="nav-btn">
+                    View Event
+                </a>
+            </div>
+
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="card" style="text-align:center;">
+        <p>No registered events yet.</p>
+        <br>
+        <a href="/events" class="nav-btn">
+            Find Events
+        </a>
+    </div>
+{% endif %}
+
+{% endblock %}

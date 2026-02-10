@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Registrations</h2>
+
+<table>
+    <tr>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Location</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row.name }}</td>
+        <td>{{ row.date }}</td>
+        <td>{{ row.location }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3">No registrations yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

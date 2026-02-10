@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <button onclick="history.back()" class="back-btn">
+        ⬅ Back
+    </button>
+
+
+    <h2>{{ event.name }}</h2>
+
+    <p><strong>Date:</strong> {{ event.date }}</p>
+    <p><strong>Location:</strong> {{ event.location }}</p>
+    <p>{{ event.description }}</p>
+
+    <hr>
+
+    <p><strong>Registered:</strong> {{ count }}</p>
+    <p><strong>Seats Left:</strong> {{ remaining }}</p>
+
+    <br>
+
+    {% if session.get("user_email") %}
+
+        {% if registered %}
+            <p style="color:green; font-weight:bold;">
+                ✅ You are Registered
+            </p>
+
+            <form method="POST" action="/cancel/{{ event.id }}">
+                <button type="submit" style="background:#dc3545;">
+                    Cancel Registration
+                </button>
+            </form>
+
+        {% else %}
+            <form method="POST" action="/register/{{ event.id }}">
+                <button type="submit">
+                    Register Now
+                </button>
+            </form>
+        {% endif %}
+
+    {% else %}
+        <p><a href="/login">Login</a> to register</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

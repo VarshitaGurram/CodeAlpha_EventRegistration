@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>📈 Event Analytics</h2>
+<div style="margin-bottom:20px;">
+    <a href="/dashboard" class="back-highlight">
+        ⬅ Back to Dashboard
+    </a>
+</div>
+
+
+<!-- SUMMARY CARDS -->
+<div style="display:flex; gap:20px; margin-bottom:20px; flex-wrap:wrap;">
+
+    <div class="card" style="flex:1;">
+        <h3>{{ total_events }}</h3>
+        <p>Total Events</p>
+    </div>
+
+    <div class="card" style="flex:1;">
+        <h3>{{ total_regs }}</h3>
+        <p>Total Registrations</p>
+    </div>
+
+</div>
+
+<!-- CHART TYPE TOGGLE -->
+<div style="margin-bottom:15px;">
+    <button onclick="changeChart('bar')">Bar</button>
+    <button onclick="changeChart('pie')">Pie</button>
+</div>
+
+<div class="card">
+    <canvas id="eventChart"></canvas>
+</div>
+
+<!-- Store data safely -->
+<script id="labels-data" type="application/json">
+{{ labels | tojson }}
+</script>
+
+<script id="values-data" type="application/json">
+{{ values | tojson }}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const labelsData = JSON.parse(
+        document.getElementById("labels-data").textContent
+    );
+
+    const valuesData = JSON.parse(
+        document.getElementById("values-data").textContent
+    );
+
+    const ctx = document.getElementById("eventChart").getContext("2d");
+
+    let chartType = "bar";
+
+    let chart = new Chart(ctx, {
+        type: chartType,
+        data: {
+            labels: labelsData,
+            datasets: [{
+                label: "Registrations",
+                data: valuesData,
+                backgroundColor: [
+                    "#4e73df",
+                    "#1cc88a",
+                    "#36b9cc",
+                    "#f6c23e",
+                    "#e74a3b"
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: chartType === "bar" ? {
+                y: { beginAtZero: true }
+            } : {}
+        }
+    });
+
+    window.changeChart = function(type) {
+        chart.destroy();
+
+        chart = new Chart(ctx, {
+            type: type,
+            data: {
+                labels: labelsData,
+                datasets: [{
+                    label: "Registrations",
+                    data: valuesData,
+                    backgroundColor: [
+                        "#4e73df",
+                        "#1cc88a",
+                        "#36b9cc",
+                        "#f6c23e",
+                        "#e74a3b"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: type === "bar" ? {
+                    y: { beginAtZero: true }
+                } : {}
+            }
+        });
+    };
+
+});
+</script>
+
+{% endblock %}

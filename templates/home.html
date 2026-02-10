@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Welcome to EventHub 🎉</h1>
+<p>Your all-in-one event registration platform.</p>
+
+<br>
+
+<!-- STATS SECTION -->
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+
+    <div class="card" style="flex:1; min-width:200px;">
+        <h2>{{ total_events }}</h2>
+        <p>Total Events</p>
+    </div>
+
+    <div class="card" style="flex:1; min-width:200px;">
+        <h2>{{ total_regs }}</h2>
+        <p>Total Registrations</p>
+    </div>
+
+</div>
+
+<br>
+
+<!-- UPCOMING EVENTS -->
+<h2>Upcoming Events</h2>
+
+{% for event in upcoming %}
+<div class="card">
+    <h3>{{ event.name }}</h3>
+    <p>{{ event.date }} | {{ event.location }}</p>
+    <a href="/event/{{ event.id }}" class="nav-btn">View Event</a>
+</div>
+{% else %}
+<div class="card">
+    <p>No upcoming events yet.</p>
+</div>
+{% endfor %}
+
+<br>
+
+<!-- CTA SECTION -->
+<div class="card" style="text-align:center;">
+
+    {% if session.get("user_email") %}
+        <h3>Ready to explore more events?</h3>
+        <a href="/events" class="nav-btn">Browse All Events</a>
+    {% else %}
+        <h3>Join us and start registering today!</h3>
+        <a href="/signup" class="nav-btn">Create Account</a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

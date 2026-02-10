@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Available Events 🎉</h2>
+<div style="margin-bottom:20px;">
+    <a href="/dashboard" class="back-highlight">
+        ⬅ Back to Dashboard
+    </a>
+</div>
+
+<!-- SEARCH BAR -->
+<form method="GET" action="/events" style="margin-bottom:20px;">
+    <input 
+        type="text" 
+        name="search" 
+        placeholder="Search events..." 
+        value="{{ search }}"
+        style="width:70%; padding:10px; border-radius:8px;"
+    >
+    <button type="submit">Search 🔍</button>
+</form>
+
+{% if events %}
+
+    {% for event in events %}
+    <div class="card" style="margin-bottom:20px;">
+
+        <h3>{{ event.name }}</h3>
+
+        <p><strong>Date:</strong> {{ event.date }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+
+        {% if session.get("user_email") %}
+            {% if event.id in registered_events %}
+                <p style="color:green; font-weight:bold;">
+                    ✅ You are Registered
+                </p>
+            {% endif %}
+        {% endif %}
+
+        <a href="/event/{{ event.id }}" class="nav-btn">
+            View Details
+        </a>
+
+    </div>
+    {% endfor %}
+
+{% else %}
+
+    <div class="card" style="margin-bottom:20px;">
+
+    <h3>{{ event.name }}</h3>
+
+    <p><strong>Date:</strong> {{ event.date }}</p>
+    <p><strong>Location:</strong> {{ event.location }}</p>
+
+    {% set event_date = event.date %}
+    {% if event_date < today|string %}
+        <p style="color:gray; font-weight:bold;">⚫ Closed</p>
+    {% else %}
+        {% if session.get("user_email") and event.id in registered_events %}
+            <p style="color:green; font-weight:bold;">🟢 Registered</p>
+        {% else %}
+            <p style="color:green; font-weight:bold;">🟢 Open</p>
+        {% endif %}
+    {% endif %}
+
+    <a href="/event/{{ event.id }}" class="nav-btn">
+        View Details
+    </a>
+
+</div>
+
+
+{% endif %}
+
+{% endblock %}

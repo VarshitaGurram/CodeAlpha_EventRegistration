@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Create New Event</h2>
+<div style="margin-bottom:20px;">
+    <a href="/dashboard" class="back-highlight">
+        ⬅ Back to Dashboard
+    </a>
+</div>
+
+<div class="card">
+    <form method="POST">
+        <input type="text" name="name" placeholder="Event Name" required>
+        <input type="date" name="date" required>
+        <input type="text" name="location" placeholder="Location" required>
+        <textarea name="description" placeholder="Description"></textarea>
+        <input type="number" name="max_seats" placeholder="Max Seats">
+        <button type="submit">Create Event</button>
+    </form>
+</div>
+
+{% endblock %}

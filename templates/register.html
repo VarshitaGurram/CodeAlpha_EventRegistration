@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Register for Event</h2>
+<div style="margin-bottom:20px;">
+    <a href="/dashboard" class="back-highlight">
+        ⬅ Back to Dashboard
+    </a>
+</div>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <button type="submit">Register</button>
+</form>
+
+<br>
+<a href="/">⬅ Back</a>
+
+{% endblock %}

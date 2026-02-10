@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<a href="/create" class="nav-btn">Create Event</a>
+
+{% for event in events %}
+<div class="card">
+    <h3>{{ event.name }}</h3>
+    <p>{{ event.date }} | {{ event.location }}</p>
+</div>
+{% else %}
+<div class="card">
+    <p>No events created yet.</p>
+</div>
+{% endfor %}
+
+{% endblock %}
